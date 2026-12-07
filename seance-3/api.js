@@ -10,12 +10,14 @@ class ErreurHttp extends Error {
     super(message);
     this.name = "ErreurHttp";
     // À compléter : gardez statut et details dans this
+ 
   }
 }
 
 // ---------- Étape 2 : fetch + vérification de reponse.ok ----------
 async function obtenirJSON(url, options) {
   // À compléter
+    
 }
 
 // ---------- Étape 1 : la carte ----------

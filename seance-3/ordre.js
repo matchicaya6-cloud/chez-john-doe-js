@@ -9,7 +9,7 @@ const log = (texte) => console.log("  " + texte);
 // ---------- Code 1 ----------
 function code1() {
   log("A");
-  setTimeout(() => log("B"), 0);
+  setTimeout((bb) => log("B"), 0);
   Promise.resolve().then(() => log("C"));
   log("D");
 }

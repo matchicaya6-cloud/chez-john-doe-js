@@ -9,5 +9,6 @@ setTimeout(() => console.log(`⏰ Message prévu à 500 ms… affiché à ${depu
 console.log("Début d'un calcul de 3 secondes…");
 while (Date.now() - debut < 3000) {
   // on « travaille » : la pile d'appels n'est jamais vide
+  
 }
 console.log(`Calcul fini à ${depuis()}`);
