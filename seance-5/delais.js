@@ -7,16 +7,43 @@ import { verifier, bilan } from "../outils/verifier.js";
 // 1. Avec AbortSignal.timeout
 async function lireAvecDelai(url, ms) {
   // À compléter
+  const signal = AbortSignal.timeout(ms);
+  return obtenirJSON(url, { signal });
 }
 
 // 2. Sans AbortSignal.timeout : AbortController + setTimeout + finally
 async function lireAvecDelaiManuel(url, ms) {
   // À compléter
+  const controleur = new AbortController();
+  const delai = setTimeout(() => controleur.abort(), ms);
+  try {
+    const resultat = await obtenirJSON(url, { signal: controleur.signal });
+    clearTimeout(delai);
+    return resultat;
+  } catch (erreur) {
+    clearTimeout(delai);
+    if (erreur.name === "AbortError") {
+      return "annulée";
+    }
+    throw erreur;
+  }
 }
 
 // 3. S'arrête si l'utilisateur annule (signal) OU si le délai est dépassé (AbortSignal.any)
 async function lireAnnulableAvecDelai(url, { signal, delai }) {
   // À compléter
+  const controleur = new AbortController();
+  const delaiSignal = AbortSignal.timeout(delai);
+  const signalCombiné = AbortSignal.any([signal, delaiSignal]);
+
+  try {
+    return await obtenirJSON(url, { signal: signalCombiné });
+  } catch (erreur) {
+    if (erreur.name === "AbortError") {
+      throw new Error(signal.aborted ? "Annulée" : "TimeoutError");
+    }
+    throw erreur;
+  }
 }
 
 // ---------- Exécution : ne pas modifier ----------
